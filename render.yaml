@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: cuong-custom-camper-truck
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.11.0"
+    disk:
+      name: camper-data
+      mountPath: /opt/render/project/src/instance
+      sizeGB: 1

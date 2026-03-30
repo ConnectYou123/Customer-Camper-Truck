@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+instance/
+*.db
+.env
+venv/
+.venv/
+static/uploads/*
+!static/uploads/.gitkeep
+*.egg-info/
+dist/
+build/
+.DS_Store

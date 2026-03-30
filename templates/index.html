@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuong's Custom Camper Truck | The Build Journey</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader">
+    <div class="loader-content">
+      <div class="compass-spinner"><i class="fas fa-compass"></i></div>
+      <p>Loading the journey...</p>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <i class="fas fa-truck-monster"></i>
+        <span>CUONG'S CAMPER</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">The Build</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Connect</a></li>
+      </ul>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <p class="hero-tag"><i class="fas fa-mountain"></i> OFF-GRID ADVENTURES</p>
+      <h1 class="hero-title">CUONG'S CUSTOM<br><span>CAMPER TRUCK</span></h1>
+      <p class="hero-subtitle">Follow the journey of building the ultimate overland adventure rig — from bare bones to full off-grid freedom.</p>
+      <div class="hero-cta">
+        <a href="#journey" class="btn btn-primary"><i class="fas fa-route"></i> See The Build</a>
+        <a href="#gallery" class="btn btn-outline"><i class="fas fa-images"></i> View Gallery</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-number" id="statSteps">0</span>
+          <span class="stat-label">Build Steps</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="statPhotos">0</span>
+          <span class="stat-label">Photos</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="statDays">0</span>
+          <span class="stat-label">Days Building</span>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator"><i class="fas fa-chevron-down"></i></div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-campground"></i> THE STORY</span>
+        <h2>Why I'm Building This</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="about-lead">Every great adventure starts with a dream and a plan. This camper truck build is my ticket to freedom — the open road, the mountains, the stars at night.</p>
+          <p>I'm Cuong, and I decided to convert a truck into my ultimate off-grid adventure vehicle. This site documents every step: the late nights, the problem-solving, the victories, and the lessons learned along the way.</p>
+          <p>Whether you're planning your own build or just love seeing a vehicle transformation, welcome to the journey.</p>
+          <div class="about-features">
+            <div class="feature"><i class="fas fa-solar-panel"></i><span>Solar Powered</span></div>
+            <div class="feature"><i class="fas fa-water"></i><span>Water System</span></div>
+            <div class="feature"><i class="fas fa-bed"></i><span>Full Living</span></div>
+            <div class="feature"><i class="fas fa-plug"></i><span>Off-Grid Ready</span></div>
+          </div>
+        </div>
+        <div class="about-image">
+          <div class="placeholder-img">
+            <i class="fas fa-truck-pickup"></i>
+            <p>Your truck photo here</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Journey / Timeline Section -->
+  <section id="journey" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-wrench"></i> THE BUILD</span>
+        <h2>Build Journey Timeline</h2>
+        <p class="section-desc">Each step of the transformation, documented with photos, videos, and notes.</p>
+      </div>
+      <div class="admin-bar">
+        <button class="btn btn-primary" id="addStepBtn"><i class="fas fa-plus"></i> Add New Step</button>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </div>
+  </section>
+
+  <!-- 3D Gallery Section -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-cube"></i> 3D GALLERY</span>
+        <h2>Interactive Photo Viewer</h2>
+        <p class="section-desc">Click any image to view it in 3D — spin, zoom, and explore every angle.</p>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- Social / Links Section -->
+  <section id="contact" class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"><i class="fas fa-share-alt"></i> CONNECT</span>
+        <h2>Follow The Adventure</h2>
+      </div>
+      <div class="social-grid">
+        <a href="#" class="social-card" target="_blank">
+          <i class="fab fa-youtube"></i><span>YouTube</span><small>Watch build videos</small>
+        </a>
+        <a href="#" class="social-card" target="_blank">
+          <i class="fab fa-instagram"></i><span>Instagram</span><small>Build photos & reels</small>
+        </a>
+        <a href="#" class="social-card" target="_blank">
+          <i class="fab fa-tiktok"></i><span>TikTok</span><small>Quick build clips</small>
+        </a>
+        <a href="#" class="social-card" target="_blank">
+          <i class="fab fa-facebook"></i><span>Facebook</span><small>Community & updates</small>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo"><i class="fas fa-truck-monster"></i><span>CUONG'S CUSTOM CAMPER TRUCK</span></div>
+        <p class="footer-quote">"The best views come after the hardest climb."</p>
+        <p class="footer-copy">&copy; 2026 Cuong's Custom Camper Truck. Built with passion.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 3D Viewer Modal -->
+  <div id="viewer3dModal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content viewer-modal">
+      <button class="modal-close" id="closeViewer"><i class="fas fa-times"></i></button>
+      <div class="viewer-controls">
+        <span><i class="fas fa-mouse-pointer"></i> Drag to spin</span>
+        <span><i class="fas fa-search-plus"></i> Scroll to zoom</span>
+      </div>
+      <canvas id="viewer3dCanvas"></canvas>
+    </div>
+  </div>
+
+  <!-- Add / Edit Step Modal -->
+  <div id="stepModal" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content form-modal">
+      <button class="modal-close" id="closeStepModal"><i class="fas fa-times"></i></button>
+      <h3 id="stepModalTitle"><i class="fas fa-plus-circle"></i> Add Build Step</h3>
+      <form id="stepForm" enctype="multipart/form-data">
+        <input type="hidden" id="stepEditId" value="">
+        <div class="form-group">
+          <label for="stepTitle">Step Title *</label>
+          <input type="text" id="stepTitle" placeholder="e.g. Insulation Install" required>
+        </div>
+        <div class="form-group">
+          <label for="stepDate">Date</label>
+          <input type="date" id="stepDate">
+        </div>
+        <div class="form-group">
+          <label for="stepDescription">Description / Notes</label>
+          <textarea id="stepDescription" rows="4" placeholder="Describe what you did in this step..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Images</label>
+          <div class="file-upload" id="fileUploadZone">
+            <i class="fas fa-cloud-upload-alt"></i>
+            <p>Drop images here or click to browse</p>
+            <input type="file" id="stepImages" multiple accept="image/*">
+          </div>
+          <div class="image-preview-list" id="imagePreviewList"></div>
+        </div>
+        <div class="form-group">
+          <label for="stepVideoUrl">Video / Social Media URL</label>
+          <input type="url" id="stepVideoUrl" placeholder="https://youtube.com/watch?v=...">
+        </div>
+        <div class="form-group">
+          <label>Additional Links</label>
+          <div id="additionalLinks"></div>
+          <button type="button" class="btn btn-sm" id="addLinkBtn"><i class="fas fa-plus"></i> Add Link</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" id="cancelStep">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveStepBtn"><i class="fas fa-save"></i> Save Step</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
