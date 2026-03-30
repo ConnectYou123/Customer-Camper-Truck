@@ -89,9 +89,17 @@
           </div>
         </div>
         <div class="about-image">
-          <div class="placeholder-img">
-            <i class="fas fa-truck-pickup"></i>
-            <p>Your truck photo here</p>
+          <div class="about-img-upload" id="aboutImageUpload" title="Click to upload your truck photo">
+            <div class="placeholder-img" id="aboutPlaceholder">
+              <i class="fas fa-truck-pickup"></i>
+              <p>Click to upload your truck photo</p>
+            </div>
+            <img id="aboutImagePreview" class="about-uploaded-img" src="" alt="Truck" style="display:none;">
+            <div class="about-img-overlay" id="aboutImgOverlay">
+              <i class="fas fa-camera"></i>
+              <span>Change Photo</span>
+            </div>
+            <input type="file" id="aboutImageInput" accept="image/*" style="display:none;">
           </div>
         </div>
       </div>

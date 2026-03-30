@@ -32,6 +32,18 @@ def allowed_file(filename):
 
 # ── Models ───────────────────────────────────────────────
 
+class SiteSettings(db.Model):
+    id = db.Column(db.Integer, primary_key=True, default=1)
+    hero_image = db.Column(db.String(300), nullable=True)
+    about_image = db.Column(db.String(300), nullable=True)
+
+    def to_dict(self):
+        return {
+            'hero_image': f'/static/uploads/{self.hero_image}' if self.hero_image else None,
+            'about_image': f'/static/uploads/{self.about_image}' if self.about_image else None,
+        }
+
+
 class Step(db.Model):
     id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     title = db.Column(db.String(200), nullable=False)
@@ -220,6 +232,40 @@ def delete_step(step_id):
     db.session.delete(step)
     db.session.commit()
     return jsonify({'ok': True})
+
+
+# ── API: Site Settings (hero/about images) ───────────────
+
+@app.route('/api/settings', methods=['GET'])
+def get_settings():
+    settings = SiteSettings.query.get(1)
+    if not settings:
+        return jsonify({'hero_image': None, 'about_image': None})
+    return jsonify(settings.to_dict())
+
+
+@app.route('/api/settings/about-image', methods=['POST'])
+def upload_about_image():
+    f = request.files.get('image')
+    if not f or not f.filename or not allowed_file(f.filename):
+        return jsonify({'error': 'Valid image file required'}), 400
+
+    settings = SiteSettings.query.get(1)
+    if not settings:
+        settings = SiteSettings(id=1)
+        db.session.add(settings)
+
+    if settings.about_image:
+        old_path = os.path.join(app.config['UPLOAD_FOLDER'], settings.about_image)
+        if os.path.exists(old_path):
+            os.remove(old_path)
+
+    ext = f.filename.rsplit('.', 1)[1].lower()
+    unique_name = f"about_{uuid.uuid4().hex}.{ext}"
+    f.save(os.path.join(app.config['UPLOAD_FOLDER'], unique_name))
+    settings.about_image = unique_name
+    db.session.commit()
+    return jsonify(settings.to_dict())
 
 
 # ── Init ─────────────────────────────────────────────────

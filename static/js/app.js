@@ -34,12 +34,58 @@
 
   // ── Init ────────────────────────────────────────────────
 
+  const aboutImageUpload = $('#aboutImageUpload');
+  const aboutImageInput = $('#aboutImageInput');
+  const aboutImagePreview = $('#aboutImagePreview');
+  const aboutPlaceholder = $('#aboutPlaceholder');
+  const aboutImgOverlay = $('#aboutImgOverlay');
+
   window.addEventListener('load', async () => {
     setTimeout(() => loader.classList.add('hidden'), 800);
     await loadSteps();
+    await loadSettings();
+    initAboutImageUpload();
     initScrollAnimations();
     initParticles();
   });
+
+  async function loadSettings() {
+    try {
+      const res = await fetch('/api/settings');
+      const data = await res.json();
+      if (data.about_image) {
+        aboutImagePreview.src = data.about_image;
+        aboutImagePreview.style.display = 'block';
+        aboutPlaceholder.style.display = 'none';
+      }
+    } catch (_) { /* ignore */ }
+  }
+
+  function initAboutImageUpload() {
+    aboutImageUpload.addEventListener('click', () => aboutImageInput.click());
+    aboutImageInput.addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file || !file.type.startsWith('image/')) return;
+
+      const formData = new FormData();
+      formData.append('image', file);
+
+      aboutImageUpload.style.opacity = '0.6';
+      try {
+        const res = await fetch('/api/settings/about-image', { method: 'POST', body: formData });
+        const data = await res.json();
+        if (data.about_image) {
+          aboutImagePreview.src = data.about_image;
+          aboutImagePreview.style.display = 'block';
+          aboutPlaceholder.style.display = 'none';
+        }
+      } catch (_) {
+        alert('Error uploading image. Please try again.');
+      } finally {
+        aboutImageUpload.style.opacity = '1';
+      }
+    });
+  }
 
   async function loadSteps() {
     try {

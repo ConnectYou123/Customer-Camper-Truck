@@ -396,19 +396,63 @@ body {
 .feature i { font-size: 1.2rem; color: var(--forest-500); }
 .feature span { font-weight: 600; font-size: 0.9rem; }
 .about-image { position: relative; }
-.placeholder-img {
+.about-img-upload {
+  position: relative;
   aspect-ratio: 4/3;
-  background: linear-gradient(135deg, var(--earth-200), var(--earth-100));
   border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.about-img-upload:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+.placeholder-img {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, var(--earth-200), var(--earth-100));
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   color: var(--earth-400);
   border: 2px dashed var(--earth-300);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.3s, background 0.3s;
 }
-.placeholder-img i { font-size: 3rem; margin-bottom: 0.5rem; }
+.about-img-upload:hover .placeholder-img {
+  border-color: var(--forest-400);
+  background: linear-gradient(135deg, var(--earth-200), rgba(62,122,85,0.08));
+}
+.placeholder-img i { font-size: 3rem; margin-bottom: 0.5rem; transition: color 0.3s; }
+.about-img-upload:hover .placeholder-img i { color: var(--forest-500); }
 .placeholder-img p { font-size: 0.9rem; }
+.about-uploaded-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+}
+.about-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: white;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-lg);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+.about-img-overlay i { font-size: 1.5rem; }
+.about-img-upload:hover .about-img-overlay { opacity: 1; }
 
 /* ---- TIMELINE ---- */
 .admin-bar { text-align: center; margin-bottom: 2rem; }
